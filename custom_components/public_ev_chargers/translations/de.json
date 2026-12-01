@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Öffentliche Ladesäulen",
+        "description": "Live-Belegung öffentlicher Ladesäulen aus der MobiData BW Open ChargePoint DataBase (OCPDB). Nach der Einrichtung Ladesäulen über „Ladestandort hinzufügen“ ergänzen.",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "stale_after_hours": "Status gilt als veraltet nach"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft alle Standorte abgefragt werden (eine Anfrage pro Standort).",
+          "stale_after_hours": "Ein Ladepunkt, dessen Status sich so lange nicht geändert hat, wird als unbekannt angezeigt, nie als frei. 0 schaltet die Prüfung ab."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet. Weitere Standorte im bestehenden Eintrag hinzufügen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen Öffentliche Ladesäulen",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "stale_after_hours": "Status gilt als veraltet nach"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft alle Standorte abgefragt werden (eine Anfrage pro Standort).",
+          "stale_after_hours": "Ein Ladepunkt, dessen Status sich so lange nicht geändert hat, wird als unbekannt angezeigt, nie als frei. 0 schaltet die Prüfung ab."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "location": {
+      "initiate_flow": {
+        "user": "Ladestandort hinzufügen"
+      },
+      "entry_type": "Ladestandort",
+      "step": {
+        "user": {
+          "title": "Ladestandort hinzufügen",
+          "description": "Wie soll der Ladestandort gefunden werden?",
+          "menu_options": {
+            "search_map": "Auf der Karte suchen",
+            "search_address": "Nach Adresse oder Betreiber suchen",
+            "by_id": "OCPDB-Standort-ID eingeben"
+          }
+        },
+        "search_map": {
+          "title": "Auf der Karte suchen",
+          "description": "Punkt und Suchradius wählen. Es werden höchstens {limit} Treffer angezeigt.",
+          "data": {
+            "location": "Suchgebiet",
+            "include_static": "Standorte ohne Live-Status einbeziehen"
+          },
+          "data_description": {
+            "include_static": "Manche Quellen (z. B. das Ladesäulenregister der Bundesnetzagentur) liefern nur statische Daten. Solche Standorte wären immer unbekannt."
+          }
+        },
+        "search_address": {
+          "title": "Nach Adresse suchen",
+          "description": "Mindestens ein Feld ausfüllen. Teile eines Namens genügen (z. B. Straße ohne Hausnummer). Es werden höchstens {limit} Treffer angezeigt.",
+          "data": {
+            "address": "Straße",
+            "postal_code": "Postleitzahl",
+            "city": "Ort",
+            "operator_name": "Betreiber",
+            "include_static": "Standorte ohne Live-Status einbeziehen"
+          },
+          "data_description": {
+            "include_static": "Manche Quellen (z. B. das Ladesäulenregister der Bundesnetzagentur) liefern nur statische Daten. Solche Standorte wären immer unbekannt."
+          }
+        },
+        "select": {
+          "title": "Ladestandort auswählen",
+          "description": "{count} von {total} gefundenen Standorten, die nächsten zuerst. Suche eingrenzen, falls der gesuchte fehlt.",
+          "data": {
+            "location_id": "Ladestandort"
+          }
+        },
+        "by_id": {
+          "title": "Per Standort-ID hinzufügen",
+          "description": "Die ID des Standorts in der OCPDB, z. B. 361596. Sie steht in den Attributen jedes per Suche hinzugefügten Standorts.",
+          "data": {
+            "location_id": "Standort-ID"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Die OCPDB-API ist nicht erreichbar. Später erneut versuchen.",
+        "location_not_found": "Es gibt keinen Standort mit dieser ID.",
+        "missing_search_term": "Mindestens ein Suchfeld ausfüllen.",
+        "no_results": "Kein passender Ladestandort gefunden (bereits hinzugefügte sind ausgeblendet).",
+        "unknown": "Unerwarteter Fehler, siehe Log."
+      },
+      "abort": {
+        "already_configured": "Dieser Ladestandort ist bereits hinzugefügt."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "available": {
+        "name": "Frei"
+      },
+      "realtime_data_outdated": {
+        "name": "Echtzeitdaten veraltet"
+      }
+    },
+    "sensor": {
+      "available_charge_points": {
+        "name": "Freie Ladepunkte"
+      },
+      "status_last_updated": {
+        "name": "Status zuletzt geändert"
+      },
+      "charge_point": {
+        "name": "Ladepunkt {charge_point}",
+        "state": {
+          "available": "Frei",
+          "charging": "Lädt",
+          "blocked": "Blockiert",
+          "reserved": "Reserviert",
+          "out_of_order": "Außer Betrieb",
+          "unknown": "Unbekannt"
+        }
+      }
+    }
+  }
+}

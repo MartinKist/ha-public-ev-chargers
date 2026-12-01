@@ -1,0 +1,6 @@
+{
+  "name": "Public EV Chargers",
+  "country": "DE",
+  "render_readme": true,
+  "homeassistant": "2025.8.0"
+}

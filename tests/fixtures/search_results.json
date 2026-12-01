@@ -1,0 +1,227 @@
+{
+  "items": [
+    {
+      "name": "Gronsdorfer Straße 2",
+      "address": "Gronsdorfer Straße 2",
+      "postal_code": "81825",
+      "city": "München",
+      "country": "DEU",
+      "time_zone": "+01:00",
+      "last_updated": "2026-12-01T07:47:59Z",
+      "has_in_person_support": false,
+      "facilities": [],
+      "facility_description": "",
+      "id": "361596",
+      "publish": true,
+      "original_id": "DELISLOC_822",
+      "source": "datex2_e_clearing_net",
+      "official_region_code": "091620000000",
+      "coordinates": {
+        "latitude": 48.123986,
+        "longitude": 11.644533,
+        "lat": 48.123986,
+        "lon": 11.644533
+      },
+      "operator": {
+        "name": "SWM Versorgungs GmbH",
+        "emobility_uid": "DELIS"
+      },
+      "evses": [
+        {
+          "uid": "262881373",
+          "evse_id": "DELISECO5857",
+          "status": "AVAILABLE",
+          "presence": "PRESENT",
+          "last_updated": "2026-12-01T05:23:00Z",
+          "status_last_updated": "2026-12-01T14:40:27Z",
+          "original_uid": "CO_5857",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22080,
+              "last_updated": "2026-12-01T05:23:00Z",
+              "id": "263669079",
+              "tariff_ids": [
+                "45d0d4fd238c132f163566bb5f59fff2",
+                "de241e0a0e09011dee0dd35cac2749f2"
+              ],
+              "original_id": "0"
+            }
+          ]
+        },
+        {
+          "uid": "262881374",
+          "evse_id": "DELISECO5858",
+          "status": "BLOCKED",
+          "presence": "PRESENT",
+          "last_updated": "2026-12-01T07:47:59Z",
+          "status_last_updated": "2026-12-01T14:27:21Z",
+          "original_uid": "CO_5858",
+          "capabilities": [
+            "REMOTE_START_STOP_CAPABLE",
+            "RFID_READER"
+          ],
+          "connectors": [
+            {
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22080,
+              "last_updated": "2026-12-01T07:47:59Z",
+              "id": "263669080",
+              "tariff_ids": [
+                "45d0d4fd238c132f163566bb5f59fff2",
+                "de241e0a0e09011dee0dd35cac2749f2"
+              ],
+              "original_id": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "Tal 36",
+      "postal_code": "80331",
+      "city": "München",
+      "state": "Bayern",
+      "country": "DEU",
+      "time_zone": "Europe/Berlin",
+      "last_updated": "2026-11-30T10:09:49Z",
+      "has_in_person_support": false,
+      "facilities": [],
+      "facility_description": "",
+      "id": "182373",
+      "publish": true,
+      "original_id": "1002311",
+      "source": "bnetza_api",
+      "official_region_code": "091620000000",
+      "coordinates": {
+        "latitude": 48.135646,
+        "longitude": 11.580395,
+        "lat": 48.135646,
+        "lon": 11.580395
+      },
+      "operator": {
+        "name": "SWM Versorgungs GmbH",
+        "emobility_uid": "DELIS"
+      },
+      "evses": [
+        {
+          "uid": "259992522",
+          "evse_id": "BNETZA*1002311*2",
+          "status": "STATIC",
+          "presence": "PRESENT",
+          "last_updated": "2026-11-30T10:09:49Z",
+          "original_uid": "BNETZA*1002311*2",
+          "connectors": [
+            {
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "last_updated": "2026-11-30T10:09:49Z",
+              "id": "260766542",
+              "original_id": "1"
+            }
+          ]
+        },
+        {
+          "uid": "259992521",
+          "evse_id": "BNETZA*1002311*1",
+          "status": "STATIC",
+          "presence": "PRESENT",
+          "last_updated": "2026-11-30T10:09:49Z",
+          "original_uid": "BNETZA*1002311*1",
+          "connectors": [
+            {
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 400,
+              "max_amperage": 32,
+              "max_electric_power": 22000,
+              "last_updated": "2026-11-30T10:09:49Z",
+              "id": "260766541",
+              "original_id": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Maximiliansplatz 5",
+      "address": "Maximiliansplatz 5",
+      "postal_code": "80333",
+      "city": "München",
+      "country": "DEU",
+      "time_zone": "+01:00",
+      "last_updated": "2026-11-29T20:31:10Z",
+      "has_in_person_support": false,
+      "facilities": [],
+      "facility_description": "",
+      "id": "361031",
+      "publish": true,
+      "original_id": "DELISLOC_513",
+      "source": "datex2_e_clearing_net",
+      "official_region_code": "091620000000",
+      "energy_mix": {
+        "is_green_energy": true,
+        "energy_sources": null,
+        "environ_impact": null,
+        "supplier_name": null,
+        "energy_product_name": null
+      },
+      "coordinates": {
+        "latitude": 48.142181,
+        "longitude": 11.570143,
+        "lat": 48.142181,
+        "lon": 11.570143
+      },
+      "operator": {
+        "name": "SWM Versorgungs GmbH",
+        "emobility_uid": "DELIS"
+      },
+      "evses": [
+        {
+          "uid": "262879584",
+          "evse_id": "DELISECO3657",
+          "status": "REMOVED",
+          "presence": "PRESENT",
+          "last_updated": "2026-11-29T20:31:10Z",
+          "status_last_updated": "2026-09-15T09:49:30Z",
+          "original_uid": "CO_3657",
+          "connectors": [
+            {
+              "standard": "IEC_62196_T2",
+              "format": "SOCKET",
+              "power_type": "AC_3_PHASE",
+              "max_voltage": 230,
+              "max_amperage": 32,
+              "max_electric_power": 22080,
+              "last_updated": "2026-11-29T20:31:10Z",
+              "id": "263667288",
+              "tariff_ids": [
+                "45d0d4fd238c132f163566bb5f59fff2",
+                "de241e0a0e09011dee0dd35cac2749f2"
+              ],
+              "original_id": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_count": 3
+}

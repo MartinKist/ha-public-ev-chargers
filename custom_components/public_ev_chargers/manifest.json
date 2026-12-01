@@ -1,0 +1,13 @@
+{
+  "domain": "public_ev_chargers",
+  "name": "Public EV Chargers",
+  "codeowners": ["@MartinKist"],
+  "config_flow": true,
+  "documentation": "https://github.com/MartinKist/ha-public-ev-chargers",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MartinKist/ha-public-ev-chargers/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

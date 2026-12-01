@@ -1,0 +1,106 @@
+blueprint:
+  name: Notify once when a public EV charger becomes available
+  description: >-
+    Arm an input_boolean helper. As soon as the charging location reports at
+    least one available charge point (or already does when you arm it), the
+    notification actions run once and the helper is disarmed again. The helper
+    is also disarmed automatically after a timeout.
+
+    Only fresh realtime data counts as available: "unknown" never triggers.
+
+    Variables available in the notification actions: `charger_name`,
+    `free_count`, `address`, `navigation_url`.
+  domain: automation
+  author: Martin Kistler
+  source_url: https://github.com/MartinKist/ha-public-ev-chargers/blob/main/blueprints/automation/public_ev_chargers/notify_when_available.yaml
+  input:
+    charger:
+      name: Charging location
+      description: The "Available" binary sensor of a Public EV Chargers location.
+      selector:
+        entity:
+          filter:
+            - integration: public_ev_chargers
+              domain: binary_sensor
+    arm_helper:
+      name: Arm switch
+      description: An input_boolean helper. Turn it on to wait for a free charge point.
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    timeout:
+      name: Disarm after
+      description: Turn the arm switch off again if nothing became available in time.
+      default:
+        hours: 4
+        minutes: 0
+        seconds: 0
+      selector:
+        duration: {}
+    notify_actions:
+      name: Notification
+      description: >-
+        What to do when a charge point is available, e.g. notify your phone.
+        You can use the variables charger_name, free_count, address and
+        navigation_url in templates.
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Charger available
+            message: "{{ charger_name }}: {{ free_count }} charge point(s) available."
+      selector:
+        action: {}
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  # The location becomes available while armed.
+  - trigger: state
+    entity_id: !input charger
+    to: "on"
+    id: available
+  # Armed while the location is already available.
+  - trigger: state
+    entity_id: !input arm_helper
+    to: "on"
+    id: armed
+  # Armed for too long.
+  - trigger: state
+    entity_id: !input arm_helper
+    to: "on"
+    for: !input timeout
+    id: timeout
+
+variables:
+  charger: !input charger
+  charger_name: >-
+    {% set dev = device_id(charger) %}
+    {{ ((device_attr(dev, 'name_by_user') or device_attr(dev, 'name')) if dev else none)
+       or state_attr(charger, 'friendly_name') or charger }}
+  free_count: "{{ state_attr(charger, 'available_charge_points') | int(0) }}"
+  address: "{{ state_attr(charger, 'address') or '' }}"
+  navigation_url: "{{ state_attr(charger, 'navigation_url') or '' }}"
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: timeout
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: !input arm_helper
+    default:
+      - condition: state
+        entity_id: !input arm_helper
+        state: "on"
+      - condition: state
+        entity_id: !input charger
+        state: "on"
+      - sequence: !input notify_actions
+      # Report only once, then disarm.
+      - action: input_boolean.turn_off
+        target:
+          entity_id: !input arm_helper

@@ -1,0 +1,89 @@
+{
+  "name": "Gronsdorfer Straße 2",
+  "address": "Gronsdorfer Straße 2",
+  "postal_code": "81825",
+  "city": "München",
+  "country": "DEU",
+  "time_zone": "+01:00",
+  "last_updated": "2026-12-01T07:47:59Z",
+  "has_in_person_support": false,
+  "facilities": [],
+  "facility_description": "",
+  "id": "361596",
+  "publish": true,
+  "original_id": "DELISLOC_822",
+  "source": "datex2_e_clearing_net",
+  "official_region_code": "091620000000",
+  "coordinates": {
+    "latitude": 48.123986,
+    "longitude": 11.644533,
+    "lat": 48.123986,
+    "lon": 11.644533
+  },
+  "operator": {
+    "name": "SWM Versorgungs GmbH",
+    "emobility_uid": "DELIS"
+  },
+  "evses": [
+    {
+      "uid": "262881373",
+      "evse_id": "DELISECO5857",
+      "status": "AVAILABLE",
+      "presence": "PRESENT",
+      "last_updated": "2026-12-01T05:23:00Z",
+      "status_last_updated": "2026-12-01T14:40:27Z",
+      "original_uid": "CO_5857",
+      "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER"
+      ],
+      "connectors": [
+        {
+          "standard": "IEC_62196_T2",
+          "format": "SOCKET",
+          "power_type": "AC_3_PHASE",
+          "max_voltage": 230,
+          "max_amperage": 32,
+          "max_electric_power": 22080,
+          "last_updated": "2026-12-01T05:23:00Z",
+          "id": "263669079",
+          "tariff_ids": [
+            "45d0d4fd238c132f163566bb5f59fff2",
+            "de241e0a0e09011dee0dd35cac2749f2"
+          ],
+          "original_id": "0"
+        }
+      ]
+    },
+    {
+      "uid": "262881374",
+      "evse_id": "DELISECO5858",
+      "status": "BLOCKED",
+      "presence": "PRESENT",
+      "last_updated": "2026-12-01T07:47:59Z",
+      "status_last_updated": "2026-12-01T14:27:21Z",
+      "original_uid": "CO_5858",
+      "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER"
+      ],
+      "connectors": [
+        {
+          "standard": "IEC_62196_T2",
+          "format": "SOCKET",
+          "power_type": "AC_3_PHASE",
+          "max_voltage": 230,
+          "max_amperage": 32,
+          "max_electric_power": 22080,
+          "last_updated": "2026-12-01T07:47:59Z",
+          "id": "263669080",
+          "tariff_ids": [
+            "45d0d4fd238c132f163566bb5f59fff2",
+            "de241e0a0e09011dee0dd35cac2749f2"
+          ],
+          "original_id": "0"
+        }
+      ]
+    }
+  ]
+}

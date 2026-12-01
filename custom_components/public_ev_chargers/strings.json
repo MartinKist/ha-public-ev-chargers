@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Public EV Chargers",
+        "description": "Live availability of public charging stations from the MobiData BW Open ChargePoint DataBase (OCPDB). After setup, add charging locations with \"Add charging location\".",
+        "data": {
+          "scan_interval": "Update interval",
+          "stale_after_hours": "Treat status as outdated after"
+        },
+        "data_description": {
+          "scan_interval": "How often all locations are fetched (one request per location).",
+          "stale_after_hours": "A charge point whose status has not changed for this long is shown as unknown, never as available. 0 disables the check."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Add more locations to the existing entry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Public EV Chargers options",
+        "data": {
+          "scan_interval": "Update interval",
+          "stale_after_hours": "Treat status as outdated after"
+        },
+        "data_description": {
+          "scan_interval": "How often all locations are fetched (one request per location).",
+          "stale_after_hours": "A charge point whose status has not changed for this long is shown as unknown, never as available. 0 disables the check."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "location": {
+      "initiate_flow": {
+        "user": "Add charging location"
+      },
+      "entry_type": "Charging location",
+      "step": {
+        "user": {
+          "title": "Add charging location",
+          "description": "How do you want to find the charging location?",
+          "menu_options": {
+            "search_map": "Search on the map",
+            "search_address": "Search by address or operator",
+            "by_id": "Enter the OCPDB location ID"
+          }
+        },
+        "search_map": {
+          "title": "Search on the map",
+          "description": "Pick a point and a search radius. At most {limit} results are shown.",
+          "data": {
+            "location": "Search area",
+            "include_static": "Include locations without live status"
+          },
+          "data_description": {
+            "include_static": "Some sources (e.g. the Bundesnetzagentur register) only provide static data. Such locations would always be unknown."
+          }
+        },
+        "search_address": {
+          "title": "Search by address",
+          "description": "Fill in at least one field. Parts of a name are fine (e.g. street name without number). At most {limit} results are shown.",
+          "data": {
+            "address": "Street",
+            "postal_code": "Postal code",
+            "city": "City",
+            "operator_name": "Operator",
+            "include_static": "Include locations without live status"
+          },
+          "data_description": {
+            "include_static": "Some sources (e.g. the Bundesnetzagentur register) only provide static data. Such locations would always be unknown."
+          }
+        },
+        "select": {
+          "title": "Select charging location",
+          "description": "Showing {count} of {total} locations found, nearest first. Narrow the search if yours is missing.",
+          "data": {
+            "location_id": "Charging location"
+          }
+        },
+        "by_id": {
+          "title": "Add by location ID",
+          "description": "The ID of the location in the OCPDB, e.g. 361596. It is shown in the attributes of every location added by search.",
+          "data": {
+            "location_id": "Location ID"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "The OCPDB API cannot be reached. Try again later.",
+        "location_not_found": "There is no location with this ID.",
+        "missing_search_term": "Fill in at least one search field.",
+        "no_results": "No matching charging location found (already added locations are hidden).",
+        "unknown": "Unexpected error, see the log."
+      },
+      "abort": {
+        "already_configured": "This charging location has already been added."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "available": {
+        "name": "Available"
+      },
+      "realtime_data_outdated": {
+        "name": "Realtime data outdated"
+      }
+    },
+    "sensor": {
+      "available_charge_points": {
+        "name": "Available charge points"
+      },
+      "status_last_updated": {
+        "name": "Status last updated"
+      },
+      "charge_point": {
+        "name": "Charge point {charge_point}",
+        "state": {
+          "available": "Available",
+          "charging": "Charging",
+          "blocked": "Blocked",
+          "reserved": "Reserved",
+          "out_of_order": "Out of order",
+          "unknown": "Unknown"
+        }
+      }
+    }
+  }
+}

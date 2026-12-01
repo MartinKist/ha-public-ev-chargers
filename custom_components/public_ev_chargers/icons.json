@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "available": {
+        "default": "mdi:ev-station",
+        "state": {
+          "on": "mdi:ev-station",
+          "off": "mdi:ev-plug-type2"
+        }
+      },
+      "realtime_data_outdated": {
+        "default": "mdi:clock-alert-outline"
+      }
+    },
+    "sensor": {
+      "available_charge_points": {
+        "default": "mdi:ev-station"
+      },
+      "status_last_updated": {
+        "default": "mdi:clock-outline"
+      },
+      "charge_point": {
+        "default": "mdi:ev-plug-type2",
+        "state": {
+          "available": "mdi:power-plug-outline",
+          "charging": "mdi:battery-charging",
+          "blocked": "mdi:car-off",
+          "reserved": "mdi:calendar-lock",
+          "out_of_order": "mdi:power-plug-off-outline",
+          "unknown": "mdi:help-circle-outline"
+        }
+      }
+    }
+  }
+}
